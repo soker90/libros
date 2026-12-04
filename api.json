@@ -75,8 +75,8 @@
     "publisher": "Nocturna Ediciones",
     "publishedDate": "2026",
     "description": "",
-    "image": "https://placehold.co/128x196?text=No+cover",
-    "language": "Español",
+    "image": "https://www.nocturnaediciones.com/imagenes/biblioteca/465_alta.jpg",
+    "language": "es",
     "averageRating": 0,
     "ratingsCount": 0,
     "categories": [],
@@ -88,17 +88,17 @@
       "info": "https://www.nocturnaediciones.com/libro/465/naves_magia",
       "canonical": "https://www.nocturnaediciones.com/libro/465/naves_magia"
     },
-    "metadataSource": "Manual issue metadata",
+    "metadataSource": "Exact ISBN match; edition metadata verified against ISBN-specific catalogue sources",
     "sourceUrl": "https://www.nocturnaediciones.com/libro/465/naves_magia",
     "sourceName": "User-supplied edition details",
     "requestedIsbn": "9791387690366",
     "issueNumber": 155,
     "progressPercent": 0,
     "state": "reading",
-    "startedAt": "2026-11-06T23:01:56.000Z",
     "collections": [
       "Noches Negras, n.º 48"
-    ]
+    ],
+    "format": "Tapa blanda"
   },
   {
     "title": "Historias de Terramar I",
