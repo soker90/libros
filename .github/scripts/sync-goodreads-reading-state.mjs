@@ -147,7 +147,8 @@ export function parseGoodreadsReadingData(body, labels = []) {
   };
   const goodreadsId = get(DATE_FIELDS.id);
   const shelf = get(DATE_FIELDS.shelf)?.toLowerCase();
-  if (!goodreadsId || (shelf && !["read", "currently-reading", "to-read"].includes(shelf))) return null;
+  const cover = parseCoverUrl(get(DATE_FIELDS.verifiedCover) || get(DATE_FIELDS.cover));
+  if ((!goodreadsId && !cover) || (shelf && !["read", "currently-reading", "to-read"].includes(shelf))) return null;
 
   const dateRead = parseGoodreadsDate(get(DATE_FIELDS.read));
   const completedAt = shelf === "read" || (!shelf && dateRead) ? dateRead : null;
@@ -170,7 +171,7 @@ export function parseGoodreadsReadingData(body, labels = []) {
     publishedDate: get(DATE_FIELDS.verifiedPublicationDate) || get(DATE_FIELDS.year),
     language: parseLanguage(body, labels),
     format: get(DATE_FIELDS.verifiedFormat) || get(DATE_FIELDS.format),
-    cover: parseCoverUrl(get(DATE_FIELDS.verifiedCover) || get(DATE_FIELDS.cover)),
+    cover,
     description: get(DATE_FIELDS.verifiedDescription) || get(DATE_FIELDS.description),
     pageCount: Number(get(DATE_FIELDS.verifiedPageCount)) || null,
     categories: categories ? categories.split(/[;,]/).map((category) => category.trim()).filter(Boolean) : null,

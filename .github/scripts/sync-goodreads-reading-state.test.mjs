@@ -337,3 +337,29 @@ test("does not overwrite a real catalogue cover with a placeholder from the Good
 
   assert.equal(result.books[0].image, books[0].image);
 });
+
+
+test("syncs a verified cover from a manual issue without a Goodreads ID", () => {
+  const books = [{
+    issueNumber: 155,
+    title: "Las naves de la magia",
+    image: "https://placehold.co/128x196?text=No+cover",
+    state: "reading",
+  }];
+  const body = `Author: Robin Hobb
+ISBN: 9791387690366
+Goodreads shelf: currently-reading
+Publisher: Nocturna Ediciones
+Year published: 2026
+Language: Español
+Verified cover URL: https://www.nocturnaediciones.com/imagenes/biblioteca/465_alta.jpg
+Verified source: https://www.nocturnaediciones.com/libro/465/naves_magia
+`;
+
+  const result = applyGoodreadsReadingData(books, [{ number: 155, body }]);
+
+  assert.equal(result.books[0].image, "https://www.nocturnaediciones.com/imagenes/biblioteca/465_alta.jpg");
+  assert.equal(result.books[0].state, "reading");
+  assert.equal(result.books[0].isbn13, "9791387690366");
+  assert.equal(result.books[0].metadataSource, "Exact ISBN match; edition metadata verified against ISBN-specific catalogue sources");
+});
